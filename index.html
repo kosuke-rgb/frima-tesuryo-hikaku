@@ -776,7 +776,7 @@ document.addEventListener('click', function (e) {
   window.__onFrima = function (r) {
     if (pack) {
       if (r.price > 0 && r.shipping >= 400) {
-        pack.innerHTML = 'この条件では、手取り（' + r.best.name.replace(/[（(].*$/, '') + 'で' + yen(r.best.net) + '）から<strong>送料' + yen(r.shipping) + '</strong>が引かれています。小さな物なら、<strong>厚さ3cm以内</strong>に収めるとネコポス（210円）などの安い方法で送れることが多いので、薄い宅配袋とプチプチを用意しておくと送料を抑えやすくなります。';
+        pack.innerHTML = 'いちばん手取りが多い' + r.best.name.replace(/[（(].*$/, '') + 'でも、<strong>送料' + yen(r.shipping) + '</strong>が引かれて手取りは' + yen(r.best.net) + 'です。小さな物なら、<strong>厚さ3cm以内</strong>に収めるとネコポス（210円）などの安い方法で送れることが多いので、薄い宅配袋とプチプチを用意しておくと送料を抑えやすくなります。';
       } else if (r.price > 0) {
         pack.innerHTML = '手取りがいちばん多いのは' + r.best.name.replace(/[（(].*$/, '') + '（' + yen(r.best.net) + '）でした。売れてから慌てないように、宅配袋やプチプチ（気泡緩衝材）は出品前にまとめて用意しておくと発送がスムーズです。';
       } else { pack.innerHTML = packDefault; }
