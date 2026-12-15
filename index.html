@@ -279,6 +279,28 @@ footer.site-footer p { margin: 0 0 0.5rem; }
   .ref-table table.stack td:first-child::before { content: none; }
 }
 </style>
+<style>
+.checklist-box { border: 2px solid var(--accent); border-radius: 12px; padding: 1.3rem 1.4rem; margin: 2.5rem 0; }
+.checklist-box h2 { margin: 0 0 0.4rem; }
+.checklist-box .cl-sub { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.9rem; }
+.checklist-box ul.cl-items { list-style: none; margin: 0; padding: 0; }
+.checklist-box ul.cl-items li { border-top: 1px solid var(--line); padding: 0.65rem 0; }
+.checklist-box ul.cl-items li:first-child { border-top: none; }
+.checklist-box ul.cl-items label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; line-height: 1.6; }
+.checklist-box ul.cl-items input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--accent); }
+.checklist-box ul.cl-items li.done span.cl-text { color: var(--muted); text-decoration: line-through; }
+.checklist-box .cl-link { display: inline-block; font-size: 0.82rem; margin: 0.15rem 0 0 1.7rem; color: var(--accent); }
+.checklist-box .cl-progress { font-weight: 700; color: var(--accent); margin: 0.2rem 0 0.8rem; }
+.checklist-box .cl-cal { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+.checklist-box .cl-cal h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.checklist-box .cl-cal li { list-style: none; margin: 0 0 0.55rem; font-size: 0.88rem; }
+.checklist-box .cl-cal ul { padding: 0; margin: 0; }
+.checklist-box .cl-btn { display: inline-block; font-size: 0.78rem; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 6px; padding: 0.15rem 0.55rem; margin: 0.2rem 0.3rem 0 0; text-decoration: none; cursor: pointer; font-family: inherit; }
+.checklist-box .cl-btn:hover { background: var(--accent); color: #fff; }
+.checklist-box .cl-actions { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.checklist-box .cl-note { font-size: 0.78rem; color: var(--muted); margin: 0.7rem 0 0; }
+@media print { .checklist-box .cl-actions, .checklist-box .cl-cal .cl-btn { display: none; } }
+</style>
 </head>
 <body>
 <div class="page">
@@ -345,7 +367,7 @@ footer.site-footer p { margin: 0 0 0.5rem; }
 
   <div class="pr-box">
     <span class="pr-label">PR</span>
-    <p class="pr-lede">出品前に梱包資材をまとめ買いしておくと、発送作業がぐっと楽になります。宅配袋やプチプチ(気泡緩衝材)は切らしがちなので、この機会にチェックしてみてください。</p>
+    <p class="pr-lede" id="packLede">出品前に梱包資材をまとめ買いしておくと、発送作業がぐっと楽になります。宅配袋やプチプチ(気泡緩衝材)は切らしがちなので、この機会にチェックしてみてください。</p>
     <div class="pr-banner pr-cta-wrap">
       <a href="https://a.r10.to/hPN2nH" target="_blank" rel="nofollow noopener" class="pr-cta">宅配ビニール袋(A4・100枚)を見る</a>
       <a href="https://a.r10.to/hYnvgN" target="_blank" rel="nofollow noopener" class="pr-cta" style="margin-left:0.6rem;">プチプチ(緩衝材)を見る</a>
@@ -458,13 +480,42 @@ footer.site-footer p { margin: 0 0 0.5rem; }
 
   <div class="pr-box">
     <span class="pr-label">PR</span>
-    <p class="pr-lede">手数料を比較して出品先を決めたら、そもそも出品せず宅配買取に出すという選択肢も検討してみませんか。梱包して送るだけで、査定・買取まで完結します。</p>
+    <p class="pr-lede" id="kaitoriLede">手数料を比較して出品先を決めたら、そもそも出品せず宅配買取に出すという選択肢も検討してみませんか。梱包して送るだけで、査定・買取まで完結します。</p>
     <div class="pr-banner">
       <a href="https://px.a8.net/svt/ejp?a8mat=4BCEVL+2MNZIA+4J34+NUES2" rel="nofollow" class="pr-cta">ブランド品高価買取。送料、査定料、キャンセル料無料</a>
       <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BCEVL+2MNZIA+4J34+NUES2" alt="">
     </div>
   </div>
 
+
+  <section class="checklist-box" id="checklist" data-key="frima-shuppin" data-title="フリマ出品〜確定申告 チェック表（無料）">
+    <h2>フリマ出品〜確定申告 チェック表（無料）</h2>
+    <p class="cl-sub">売れてから慌てないための準備と、年明けに確かめておきたいことをまとめました。チェックはこの端末に保存されるので、出品のたびに使えます。</p>
+    <p class="cl-progress"></p>
+    <ul class="cl-items">
+      <li><label><input type="checkbox" value="tedori"><span class="cl-text">手数料・送料・振込手数料を引いた手取りを確かめた</span></label></li>
+      <li><label><input type="checkbox" value="hasso"><span class="cl-text">梱包後のサイズ（厚さ3cm以内か）と、いちばん安い発送方法を確かめた</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/frima-hasso-hikaku/">→ 発送方法の送料比較</a></li>
+      <li><label><input type="checkbox" value="shizai"><span class="cl-text">宅配袋・プチプチなどの梱包資材を用意した</span></label></li>
+      <li><label><input type="checkbox" value="kiroku"><span class="cl-text">売れた金額・仕入れ値・送料を記録している（転売・ハンドメイドの人）</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/frima-tedori-simulator/">→ 手取りシミュレーター</a></li>
+      <li><label><input type="checkbox" value="shinkoku"><span class="cl-text">1年間の利益が20万円を超えそうか確かめた（不用品の売却は原則非課税）</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/frima-kakuteishinkoku-checker/">→ フリマの確定申告チェッカー</a></li>
+    </ul>
+    <div class="cl-cal">
+      <h3>締め切りをカレンダーに入れておく（3日前に通知）</h3>
+      <ul>
+        <li data-date="2027-02-16" data-title="確定申告の受付開始" data-url="https://webtools-labs.com/kakutei-shinkoku-2027/"><strong>2月16日（火）確定申告の受付開始（還付申告は1月から出せます）</strong><br><a class="cl-btn cl-gcal" href="#" target="_blank" rel="noopener">Googleカレンダーに登録</a><button type="button" class="cl-btn cl-ics">iPhone・Outlookに登録（.ics）</button></li>
+        <li data-date="2027-03-15" data-title="確定申告の締め切り" data-url="https://webtools-labs.com/kakutei-shinkoku-2027/"><strong>3月15日（月）確定申告の締め切り</strong><br><a class="cl-btn cl-gcal" href="#" target="_blank" rel="noopener">Googleカレンダーに登録</a><button type="button" class="cl-btn cl-ics">iPhone・Outlookに登録（.ics）</button></li>
+      </ul>
+    </div>
+    <div class="cl-actions">
+      <a class="cl-btn cl-line" href="#" target="_blank" rel="noopener">LINEで自分に送る（あとで開ける）</a>
+      <button type="button" class="cl-btn cl-print">印刷する</button>
+      <button type="button" class="cl-btn cl-reset">チェックを全部外す</button>
+    </div>
+    <p class="cl-note">チェックした内容は、この端末のブラウザにだけ保存されます（サーバーには送られません）。同じ端末でこのページを開けば、続きから使えます。</p>
+  </section>
   <section class="related-tools">
     <h2>フリマで使えるその他のツール</h2>
     <ul>
@@ -634,6 +685,9 @@ footer.site-footer p { margin: 0 0 0.5rem; }
         '</tr>';
     }).join('');
 
+    window.__frimaLast = { price: price, shipping: shipping, sellerPays: sellerPays, best: bestRow, rows: rows };
+    if (window.__onFrima) window.__onFrima(window.__frimaLast);
+
     var shareText = price.toLocaleString('ja-JP') + '円の商品、手数料を引いた手取りを比較したら\n' +
       '一番お得だったのは' + bestRow.name + 'で ' + yen(bestRow.net) + '\n\n' +
       'フリマ手数料計算・比較ツール';
@@ -710,6 +764,106 @@ document.addEventListener('click', function (e) {
   var m = a.href.match(/a8mat=([^&]+)/);
   gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : a.href.replace(/^https?:\/\//, ''), ad_text: a.textContent.trim().slice(0, 80) });
 });
+</script>
+<script>
+// 計算結果に合わせて、PR枠の一言を変える
+(function () {
+  var pack = document.getElementById('packLede');
+  var kaitori = document.getElementById('kaitoriLede');
+  var packDefault = pack ? pack.innerHTML : '';
+  var kaitoriDefault = kaitori ? kaitori.innerHTML : '';
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+  window.__onFrima = function (r) {
+    if (pack) {
+      if (r.price > 0 && r.shipping >= 400) {
+        pack.innerHTML = 'この条件では、手取り（' + r.best.name.replace(/[（(].*$/, '') + 'で' + yen(r.best.net) + '）から<strong>送料' + yen(r.shipping) + '</strong>が引かれています。小さな物なら、<strong>厚さ3cm以内</strong>に収めるとネコポス（210円）などの安い方法で送れることが多いので、薄い宅配袋とプチプチを用意しておくと送料を抑えやすくなります。';
+      } else if (r.price > 0) {
+        pack.innerHTML = '手取りがいちばん多いのは' + r.best.name.replace(/[（(].*$/, '') + '（' + yen(r.best.net) + '）でした。売れてから慌てないように、宅配袋やプチプチ（気泡緩衝材）は出品前にまとめて用意しておくと発送がスムーズです。';
+      } else { pack.innerHTML = packDefault; }
+    }
+    if (kaitori) {
+      var merc = r.rows.filter(function (x) { return x.key === 'mercari'; })[0];
+      if (r.price >= 10000 && merc) {
+        kaitori.innerHTML = yen(r.price) + 'で売ると、メルカリの販売手数料だけで<strong>' + yen(merc.fee) + '</strong>かかります。ブランド品なら、出品する前に宅配買取の無料査定を受けて、手取りと比べてから決めるのも手です（送料・査定料・キャンセル料は無料）。';
+      } else { kaitori.innerHTML = kaitoriDefault; }
+    }
+  };
+  if (window.__frimaLast) window.__onFrima(window.__frimaLast);
+})();
+</script>
+<script>
+// 無料チェック表: チェックはこの端末のブラウザに保存（次に開いたときも残る）。締め切りはカレンダーに登録できる
+(function () {
+  var boxes = document.querySelectorAll('.checklist-box[data-key]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var key = 'wtl-checklist-' + box.getAttribute('data-key');
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { state = {}; }
+    var inputs = box.querySelectorAll('ul.cl-items input[type=checkbox]');
+    var prog = box.querySelector('.cl-progress');
+    function update() {
+      var done = 0;
+      Array.prototype.forEach.call(inputs, function (i) {
+        i.closest('li').classList.toggle('done', i.checked);
+        if (i.checked) done++;
+      });
+      if (prog) prog.textContent = done === inputs.length ? 'すべて完了しました（' + done + '/' + inputs.length + '）' : '完了 ' + done + '/' + inputs.length;
+    }
+    Array.prototype.forEach.call(inputs, function (i) {
+      i.checked = !!state[i.value];
+      i.addEventListener('change', function () {
+        state[i.value] = i.checked;
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+        update();
+        if (i.checked && typeof gtag === 'function') gtag('event', 'checklist_check', { list: box.getAttribute('data-key'), item: i.value });
+      });
+    });
+    update();
+
+    // 締め切り: 過ぎたものは隠す。Googleカレンダーと、iPhoneなど向けの.icsファイル
+    var now = Date.now();
+    Array.prototype.forEach.call(box.querySelectorAll('.cl-cal li[data-date]'), function (li) {
+      var d = li.getAttribute('data-date');
+      if (new Date(d + 'T23:59:59+09:00').getTime() < now) { li.style.display = 'none'; return; }
+      var title = li.getAttribute('data-title');
+      var url = li.getAttribute('data-url');
+      var ymd = d.replace(/-/g, '');
+      var next = new Date(d + 'T12:00:00+09:00'); next.setDate(next.getDate() + 1);
+      var ymd2 = next.getFullYear() + ('0' + (next.getMonth() + 1)).slice(-2) + ('0' + next.getDate()).slice(-2);
+      var details = title + '\n確認・計算はこちら: ' + url;
+      var g = li.querySelector('a.cl-gcal');
+      g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + ymd + '/' + ymd2 + '&details=' + encodeURIComponent(details);
+      g.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'calendar_add', { list: box.getAttribute('data-key'), date: d, type: 'google' }); });
+      li.querySelector('button.cl-ics').addEventListener('click', function () {
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//webtools-labs//checklist//JA', 'BEGIN:VEVENT',
+          'UID:' + ymd + '-' + box.getAttribute('data-key') + '@webtools-labs.com',
+          'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+          'DTSTART;VALUE=DATE:' + ymd, 'DTEND;VALUE=DATE:' + ymd2,
+          'SUMMARY:' + title, 'DESCRIPTION:' + details.replace(/\n/g, '\\n'), 'URL:' + url,
+          'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+        a.download = 'webtools-labs-' + ymd + '.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        if (typeof gtag === 'function') gtag('event', 'calendar_add', { list: box.getAttribute('data-key'), date: d, type: 'ics' });
+      });
+    });
+
+    var line = box.querySelector('a.cl-line');
+    if (line) {
+      line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(box.getAttribute('data-title') + '\n' + location.href.split('#')[0] + '#' + box.id);
+      line.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'checklist_line', { list: box.getAttribute('data-key') }); });
+    }
+    var pr = box.querySelector('button.cl-print');
+    if (pr) pr.addEventListener('click', function () { window.print(); });
+    var rs = box.querySelector('button.cl-reset');
+    if (rs) rs.addEventListener('click', function () {
+      state = {}; try { localStorage.removeItem(key); } catch (e) {}
+      Array.prototype.forEach.call(inputs, function (i) { i.checked = false; }); update();
+    });
+  });
+})();
 </script>
 </body>
 </html>
